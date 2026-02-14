@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentine Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Fredoka One', cursive;
+            text-align: center;
+            margin-top: 50px;
+
+        background: linear-gradient(to bottom, #ffc1cc, #ff6f91); /* pink to red gradient */
+            color: rgb(143, 77, 143);
+        }
+
+        /* Heart GIF */
+        #heartloader {
+            width: 400px;
+            display: block; /* visible initially */
+            margin: 0 auto 20px auto;
+        }
+
+        /* Result container hidden initially */
+        #resultContainer {
+            display: none;
+            margin-top: 20px;
+        }
+
+        /* Buttons */
+        #yesBtn, #noBtn {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #noBtn {
+            position: relative; /* needed if you want to move it later */
+        }
+
+        /* Optional: style the "I love you" text */
+        #resultContainer p {
+            font-size: 24px;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Will you be my Valentine?</h1>
+
+    <!-- Initial heart GIF -->
+    <img id="heartloader" src="tenor.gif" alt="Heart">
+
+    <!-- Buttons -->
+    <div id="questionContainer">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <!-- Result container hidden initially -->
+    <div id="resultContainer">
+        <p>I love you 💖</p>
+        <img id="heart-bouncy-heart.gif" src="tenor.gif" alt="tenor.gif" width="200">
+    </div>
+
+    <script>
+        // Get elements
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const heartloader = document.getElementById("heartloader");
+        const resultContainer = document.getElementById("resultContainer");
+
+        // No button disappears on hover
+        noBtn.addEventListener("mouseover", () => {
+            noBtn.style.display = "none"; // or make it move if you want
+        });
+
+        // Yes button click behavior
+        yesBtn.addEventListener("click", () => {
+            setTimeout(() => {
+                heartloader.style.display = "none";      // hide heart GIF
+                resultContainer.style.display = "block"; // show "I love you" + GIF
+            }, 3000); // 3-second delay
+        });
+    </script>
+
+</body>
+</html>
+
